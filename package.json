@@ -1,0 +1,32 @@
+{
+  "name": "send-mail",
+  "version": "1.0.0",
+  "description": "Api para envio de e-mails",
+  "type": "module",
+  "scripts": {
+    "build": "tsoa routes && tsc",
+    "openapi:generate": "tsoa spec",
+    "start": "node dist/server.js",
+    "dev": "tsx watch src/server.ts",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest --forceExit",
+    "package:aws": "npm run build && cd dist && zip -r ../deploy.zip . && cd .. && zip -r deploy.zip node_modules/",
+    "package:gcp": "npm run build && cp package.json dist/ && cd dist && zip -r ../deploy.zip . && cd .. && zip -r deploy.zip node_modules/",
+    "package:azure": "npm run build && cd dist && zip -r ../deploy.zip . && cd .. && zip -r deploy.zip node_modules/"
+  },
+  "dependencies": {
+    "@tsoa/runtime": "^6.4.0",
+    "tsoa": "^6.4.0",
+    "express": "^4.21.0",
+    "serverless-http": "^3.2.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/aws-lambda": "^8.10.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.0",
+    "@types/jest": "^29.5.0"
+  }
+}

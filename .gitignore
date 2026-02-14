@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+*.log
+deploy.zip
+
+# tsoa generated
+src/routes.ts
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform.tfvars.example
+.terraform.lock.hcl
